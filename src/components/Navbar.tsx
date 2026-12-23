@@ -77,6 +77,16 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSupabaseDocs }) => {
               Gift Finder
             </Link>
             <Link
+              to="/personalized"
+              className={`text-sm font-semibold transition-colors duration-200 hover:text-giftly-purple ${
+                location.pathname === '/personalized'
+                  ? 'text-giftly-purple border-b-2 border-giftly-purple pb-1'
+                  : 'text-giftly-dark/80'
+              }`}
+            >
+              Personalized Gifts
+            </Link>
+            <Link
               to="/#occasions"
               className="text-sm font-semibold text-giftly-dark/80 hover:text-giftly-purple transition-colors duration-200"
               onClick={() => {
@@ -246,6 +256,13 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSupabaseDocs }) => {
               >
                 <Sparkles className="w-4 h-4" />
                 Interactive Gift Finder
+              </Link>
+              <Link
+                to="/personalized"
+                className="flex items-center gap-2 py-1 text-base font-semibold text-giftly-dark hover:text-giftly-purple"
+              >
+                <Sparkles className="h-4 w-4" />
+                Personalized Gifts
               </Link>
               <Link
                 to="/favorites"

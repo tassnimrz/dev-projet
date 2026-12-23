@@ -14,6 +14,7 @@ import { DiscoverPage } from './pages/DiscoverPage';
 import { GiftDetailPage } from './pages/GiftDetailPage';
 import { FavoritesPage } from './pages/FavoritesPage';
 import { AdminPage } from './pages/AdminPage';
+import { PersonalizedGiftsPage } from './pages/PersonalizedGiftsPage';
 
 // Scroll to top on navigation
 const ScrollToTop: React.FC = () => {
@@ -39,6 +40,7 @@ const AppContent: React.FC = () => {
           <Route path="/finder" element={<FinderPage />} />
           <Route path="/results" element={<ResultsPage />} />
           <Route path="/gift/:giftId" element={<GiftDetailPage />} />
+          <Route path="/personalized" element={<PersonalizedGiftsPage />} />
           <Route path="/favorites" element={<FavoritesPage />} />
           <Route path="/admin" element={<AdminPage />} />
           <Route path="*" element={<HomePage />} />
