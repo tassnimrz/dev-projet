@@ -21,8 +21,8 @@ if errorlevel 1 (
     echo     MySQL est deja actif et connecte.
 )
 
-:: 2. Lancer le backend API MySQL sur le port 5000
-echo [2/3] Lancement de l'API Backend Express (port 5000)...
+:: 2. Lancer le backend API MySQL sur le port 5001
+echo [2/3] Lancement de l'API Backend Express (port 5001)...
 start "GIFTLY - API MySQL" cmd /k "cd /d C:\Users\HP\tassnim\projet && set PATH=C:\Users\HP\nodejs;%PATH% && npm run server"
 
 timeout /t 2 /nobreak >nul

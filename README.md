@@ -14,6 +14,7 @@
   4. **Tunisian Dinar (TND) Budget**: Under 20 TND, 20–50 TND, 50–100 TND, 100–200 TND, or Above 200 TND.
   5. **Personality Nuances**: Freeform prompt with instant keyword analysis.
 - **🎯 Intelligent Recommendation Engine**: Scored compatibility algorithm that dynamically calculates match percentages (e.g. `98% Match`) and explains *why* the gift aligns with their personality and budget.
+- **✨ Personalized Gift Ideas (`/personalized`)**: Create three gift ideas from a recipient description and optional names/message, then generate and download an AI product-photo preview on demand.
 - **💎 Dedicated Gift Showcase Pages**:
   - High-resolution editorial photography with gallery thumbnails.
   - Bespoke gift presentation & wrapping ideas.
@@ -23,7 +24,7 @@
 - **🗄️ Serveur MySQL Réel (Base `giftly_db`)**:
   - Connecté en direct à votre serveur MySQL / MariaDB (port `3306`).
   - Tables relationnelles : `gifts`, `users`, `favorites`.
-  - API REST Express complète sur `http://127.0.0.1:5000` proxifiée de manière transparente par Vite sur `/api`.
+  - API REST Express complète sur `http://127.0.0.1:5001` proxifiée de manière transparente par Vite sur `/api`.
   - Toutes les données (ajout, modification, suppression, favoris, inscription) sont écrites et lues directement dans MySQL.
 - **🔐 Authentication & Dual-Mode Architecture**:
   - **Compte Super-Administrateur**: Accès complet au tableau de bord `/admin` pour gérer le catalogue en temps réel (`admin@giftly.tn` ou bouton **"1-Click Admin"**).
@@ -129,9 +130,28 @@ VITE_SUPABASE_URL=https://your-project.supabase.co
 VITE_SUPABASE_ANON_KEY=your-anon-key
 ```
 
+## Personalized Gifts AI Setup
+
+Add these server-only values to the project-root `.env` file to enable AI gift
+ideas and product previews:
+
+```env
+CLOUDFLARE_ACCOUNT_ID=your-cloudflare-account-id
+CLOUDFLARE_API_TOKEN=your-workers-ai-api-token
+```
+
+The Express server uses Cloudflare Workers AI's `@cf/google/gemma-4-26b-a4b-it`
+model for ideas and `@cf/black-forest-labs/flux-1-schnell` for images. Keep both
+credentials server-side; never prefix them with `VITE_`. Workers AI provides a
+free daily neuron allocation shared by text and image generation, which may run
+out.
+
 ---
 
 ## 📦 Project Structure
+
+See the [French-language UML class diagram](./docs/class-diagram.md) for the
+domain, services, relationships, and planned AI gift-recommendation model.
 
 ```
 giftly/
